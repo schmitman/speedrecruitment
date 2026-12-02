@@ -1,8 +1,0 @@
-{
-  "name": "speedrecruitment",
-  "compatibility_date": "2026-12-02",
-  "assets": {
-    "directory": ".",
-    "html_handling": "auto-trailing-slash"
-  }
-}
