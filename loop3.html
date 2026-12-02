@@ -59,10 +59,14 @@ section{padding:56px 0;border-top:1.5px solid rgba(18,8,4,.08)}
 section h2{font-size:clamp(2rem,8vw,3.2rem);margin-bottom:22px;max-width:14ch}
 
 .person{background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;max-width:720px}
+.person .photo{display:block;line-height:0;border-radius:20px}
+.person .photo:focus-visible{outline-offset:4px}
 .person img{width:168px;height:168px;max-width:none;object-fit:cover;border-radius:20px;border:1px solid rgba(18,8,4,.08)}
 .person h3{font-size:28px;margin-bottom:6px}
+.person h3 a{color:inherit;text-decoration:none}
+.person h3 a:hover{color:var(--accent)}
 .role{color:var(--body);margin-bottom:12px}
-.person a{font-weight:700}
+.person .linkedin{font-weight:700}
 
 .about p{max-width:40em;color:var(--body);margin-bottom:16px}
 .about .more{font-weight:700}
@@ -136,11 +140,13 @@ section h2{margin-bottom:28px}
 <section id="entrevista">
   <h2>Quién te entrevista</h2>
   <article class="person">
-    <img src="/cande-monti.webp" width="410" height="410" alt="Cande Monti, Head of People de Loop3">
+    <a class="photo" href="https://www.linkedin.com/in/candelaria-monti/" target="_blank" rel="noopener">
+      <img src="/cande-monti.webp" width="410" height="410" alt="Cande Monti, Head of People de Loop3">
+    </a>
     <div>
-      <h3>Cande Monti</h3>
+      <h3><a href="https://www.linkedin.com/in/candelaria-monti/" target="_blank" rel="noopener">Cande Monti</a></h3>
       <p class="role">Head of People en Loop3</p>
-      <a href="https://www.linkedin.com/in/candelaria-monti/" target="_blank" rel="noopener">LinkedIn de Cande Monti</a>
+      <a class="linkedin" href="https://www.linkedin.com/in/candelaria-monti/" target="_blank" rel="noopener">Ver LinkedIn</a>
     </div>
   </article>
 </section>
@@ -164,6 +170,7 @@ section h2{margin-bottom:28px}
     <article class="job">
       <h3>Senior Software Engineer</h3>
       <p>5 a 7 años o más de backend y de diseño de sistemas.</p>
+      <p class="also">USD 4.000 a 6.000 por mes (para Senior).</p>
       <p class="also">También consideran semi seniors sólidos.</p>
       <p><strong>Stack clave:</strong> Node.js y TypeScript, Python, cloud (AWS, Azure o GCP), SST y Terraform, Next.js y React, y frameworks de agentes de IA.</p>
       <a class="more" href="https://www.loop3.studio/careers/senior-software-engineer" target="_blank" rel="noopener">Ver la búsqueda de Senior Software Engineer</a>
@@ -198,7 +205,6 @@ section h2{margin-bottom:28px}
     <span>Horario flexible, con overlap con EE.UU.</span>
   </div>
   <p class="note">Si vivís cerca de Buenos Aires o Córdoba, la oficina es dos días al mes.</p>
-  <p class="note">En esta edición no buscan perfiles junior.</p>
 </section>
 
 <section>
