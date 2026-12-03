@@ -87,13 +87,14 @@ section h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:28px;max-width:16ch}
 .partner-logo span{display:block;font-size:22px;margin-top:2px}
 .partner .label{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .partner img{height:72px;width:auto;display:block;max-width:280px;object-fit:contain}
-.sponsors .sponsor-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 40px;width:100%}
-.sponsors .partner{background:transparent;border-radius:0;padding:12px 8px;margin-top:0;max-width:100%}
-.sponsors .partner img{height:48px;width:auto;max-width:none;object-fit:contain}
-.sponsors .partner img.wide{height:14px;max-width:140px}
+.logo-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 36px;width:100%}
+.logo-link{display:flex;align-items:center;justify-content:center;max-width:100%;line-height:0;text-decoration:none;border-radius:8px;transition:opacity .15s ease}
+.logo-link:hover{opacity:.72}
+.logo-link:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.logo-link img{display:block;width:auto;max-width:100%;height:var(--mark,32px);object-fit:contain}
 @media (max-width:720px){
-.sponsors .partner img{height:32px}
-.sponsors .partner img.wide{height:9px;max-width:94px}
+.logo-grid{gap:18px 16px}
+.logo-link{max-width:calc(100% - 4px)}
 }
 
 footer{padding:36px 0 52px;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -182,55 +183,32 @@ nav .links{display:none}
 
 <section class="partners">
   <h2>Empresas que contratan</h2>
-  <div class="partner">
-    <a href="/loop3"><img src="loop3-logo.png" alt="Loop3" width="106" height="35" style="height:40px;width:auto;max-width:100%;"></a>
-    <div class="label"><a href="/loop3">Loop3</a></div>
-  </div>
-  <div class="partner" style="flex-direction:row;">
-    <a href="/sociovirtual"><img src="socio-virtual-logo.png" alt="Socio Virtual" width="240" height="202" style="height:40px;width:auto;max-width:100%;"></a>
-    <div class="label"><a href="/sociovirtual">Socio Virtual</a></div>
+  <div class="logo-grid">
+    <a class="logo-link" href="/loop3"><img src="loop3-logo.png" alt="Loop3, ver su página" width="106" height="35" style="--mark:18px"></a>
+    <a class="logo-link" href="/sociovirtual"><img src="socio-virtual-logo.png" alt="Socio Virtual, ver su página" width="240" height="202" style="--mark:28px"></a>
   </div>
 </section>
 
 <section class="partners">
-  <h2>Partner asociado</h2>
-  <div class="partner">
-    <div class="partner-logo">Mirabilia<br><span>★ 851</span></div>
-    <div class="label">Fitz Roy 851 · CABA</div>
+  <h2>Partners asociados</h2>
+  <div class="logo-grid">
+    <a class="logo-link" href="https://mirabilia.com.ar/" target="_blank" rel="noopener"><img src="mirabilia-logo.png" alt="Mirabilia, abre su sitio" width="283" height="48" style="--mark:16px"></a>
+    <a class="logo-link" href="https://saia.ar" target="_blank" rel="noopener"><img src="saia-logo.png" alt="SAIA, abre su sitio" width="565" height="187" style="--mark:16px"></a>
   </div>
 </section>
 
 <section class="partners">
   <h2>Media partners</h2>
-  <div class="partner">
-    <div class="partner-logo" style="display:flex;align-items:center;gap:12px;font-size:32px;">
-      <span style="display:inline-block;width:28px;height:28px;background:#FF2A2A;border-radius:50%;"></span>
-      BOTR
-    </div>
-    <div class="label"><a href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener">Builders OFF The Record</a></div>
+  <div class="logo-grid">
+    <a class="logo-link" href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener"><img src="botr-logo.svg" alt="Builders OFF the Record, abre su sitio" width="4086" height="712" style="--mark:15px"></a>
   </div>
 </section>
 
 <section class="partners">
-  <h2>Partners</h2>
-  <div class="partner">
-    <a href="https://saia.ar" target="_blank" rel="noopener">
-      <img src="saia-logo.png" alt="SAIA - Sociedad Argentina de Inteligencia Artificial" style="height:48px;width:auto;max-width:220px;object-fit:contain;">
-    </a>
-  </div>
-</section>
-
-<section class="partners sponsors">
   <h2>Sponsors de apoyo</h2>
-  <div class="sponsor-row">
-    <div class="partner">
-      <img src="https://www.consolid.ar/web/image/website/1/logo/consolid.ar?unique=b891243" alt="Consolidar" width="3227" height="890">
-      <div class="label"><a href="https://www.consolid.ar/" target="_blank" rel="noopener">Consolidar</a></div>
-    </div>
-    <div class="partner">
-      <img class="wide" src="firstplug-logo.svg" alt="FirstPlug" width="197" height="20">
-      <div class="label"><a href="https://firstplug.co/" target="_blank" rel="noopener">FirstPlug</a></div>
-    </div>
+  <div class="logo-grid">
+    <a class="logo-link" href="https://www.consolid.ar/" target="_blank" rel="noopener"><img src="consolidar-logo.svg" alt="Consolidar, abre su sitio" width="3227" height="890" style="--mark:66px"></a>
+    <a class="logo-link" href="https://firstplug.co/" target="_blank" rel="noopener"><img src="firstplug-logo.svg" alt="FirstPlug, abre su sitio" width="197" height="20" style="--mark:16px"></a>
   </div>
 </section>
 
