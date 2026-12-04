@@ -80,21 +80,34 @@ section h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:28px;max-width:16ch}
 .chart-box h3{font-size:22px;margin-bottom:16px;letter-spacing:-.02em}
 .chart-box canvas{max-width:280px;margin:0 auto}
 
-.partners{text-align:center}
-.partners h2{margin-left:auto;margin-right:auto;max-width:none}
-.partner{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border-radius:24px;padding:32px 48px;margin-top:8px}
-.partner-logo{font-family:var(--disp);font-weight:800;font-size:28px;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
-.partner-logo span{display:block;font-size:22px;margin-top:2px}
-.partner .label{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.partner img{height:72px;width:auto;display:block;max-width:280px;object-fit:contain}
-.logo-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 36px;width:100%}
-.logo-link{display:flex;align-items:center;justify-content:center;max-width:100%;line-height:0;text-decoration:none;border-radius:8px;transition:opacity .15s ease}
-.logo-link:hover{opacity:.72}
-.logo-link:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
-.logo-link img{display:block;width:auto;max-width:100%;height:var(--mark,32px);object-fit:contain}
+.hire{padding:48px 0 28px}
+.hire h2{font-size:clamp(1.7rem,3.4vw,2.15rem);max-width:none;margin-bottom:16px}
+.hire-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.hire-card{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;min-height:188px;background:var(--card);border-radius:24px;padding:26px 16px 18px;text-decoration:none;color:inherit}
+.hire-card:hover{color:inherit}
+.hire-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.hire-mark{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px}
+.hire-mark img{display:block;height:42px;width:auto;max-width:100%;object-fit:contain}
+.sv-lockup{display:flex;align-items:center;justify-content:center;gap:10px}
+.sv-lockup img{height:34px}
+.sv-lockup b{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.hire-cta{font-size:13px;font-weight:700;color:var(--accent)}
+.hire-card:hover .hire-cta{color:var(--accent-dk)}
+.with{padding:18px 0 16px;text-align:center}
+.with h2{margin:0 auto 14px;max-width:none;font-family:var(--txt);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.with-cols{display:grid;grid-template-columns:1fr;gap:16px}
+.with-kicker{margin:0 0 8px;font-family:var(--txt);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.logo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px}
+.logo-link{display:inline-flex;align-items:center;justify-content:center;max-width:100%;line-height:0;text-decoration:none;border-radius:8px}
+.logo-link img{display:block;width:auto;max-width:100%;height:var(--d,16px);object-fit:contain;filter:brightness(0);opacity:.8;transition:filter .15s ease,opacity .15s ease}
+.logo-link:hover img,.logo-link:focus-visible img{filter:none;opacity:1}
+.logo-link:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+@media (min-width:760px){
+.hire-grid{grid-template-columns:repeat(3,1fr)}
+.with-cols{grid-template-columns:1.15fr .7fr 1.35fr;gap:12px 28px;align-items:start}
+}
 @media (max-width:720px){
-.logo-grid{gap:18px 16px}
-.logo-link{max-width:calc(100% - 4px)}
+.logo-link img{height:var(--m,12px)}
 }
 
 footer{padding:36px 0 52px;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -181,34 +194,47 @@ nav .links{display:none}
   </div>
 </section>
 
-<section class="partners">
+<section class="hire">
   <h2>Empresas que contratan</h2>
-  <div class="logo-grid">
-    <a class="logo-link" href="/loop3"><img src="loop3-logo.png" alt="Loop3, ver su página" width="106" height="35" style="--mark:18px"></a>
-    <a class="logo-link" href="/sociovirtual"><img src="socio-virtual-logo.png" alt="Socio Virtual, ver su página" width="240" height="202" style="--mark:28px"></a>
+  <div class="hire-grid">
+    <a class="hire-card" href="/loop3" aria-label="Loop3, ver búsquedas">
+      <span class="hire-mark"><img src="loop3-logo.png" alt="" width="106" height="35"></span>
+      <span class="hire-cta">Ver búsquedas</span>
+    </a>
+    <a class="hire-card" href="/sociovirtual" aria-label="Socio Virtual, ver búsquedas">
+      <span class="hire-mark"><span class="sv-lockup"><img src="socio-virtual-logo.png" alt="" width="240" height="202"><b>Socio Virtual</b></span></span>
+      <span class="hire-cta">Ver búsquedas</span>
+    </a>
+    <a class="hire-card" href="/nonasalud" aria-label="nona, búsquedas próximamente">
+      <span class="hire-mark"><img src="nonasalud-logo.png" alt="" width="1887" height="423"></span>
+      <span class="hire-cta">Búsquedas próximamente</span>
+    </a>
   </div>
 </section>
 
-<section class="partners">
-  <h2>Partners asociados</h2>
-  <div class="logo-grid">
-    <a class="logo-link" href="https://mirabilia.com.ar/" target="_blank" rel="noopener"><img src="mirabilia-logo.png" alt="Mirabilia, abre su sitio" width="283" height="48" style="--mark:16px"></a>
-    <a class="logo-link" href="https://saia.ar" target="_blank" rel="noopener"><img src="saia-logo.png" alt="SAIA, abre su sitio" width="565" height="187" style="--mark:16px"></a>
-  </div>
-</section>
-
-<section class="partners">
-  <h2>Media partners</h2>
-  <div class="logo-grid">
-    <a class="logo-link" href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener"><img src="botr-logo.svg" alt="Builders OFF the Record, abre su sitio" width="4086" height="712" style="--mark:15px"></a>
-  </div>
-</section>
-
-<section class="partners">
-  <h2>Sponsors de apoyo</h2>
-  <div class="logo-grid">
-    <a class="logo-link" href="https://www.consolid.ar/" target="_blank" rel="noopener"><img src="consolidar-logo.svg" alt="Consolidar, abre su sitio" width="3227" height="890" style="--mark:66px"></a>
-    <a class="logo-link" href="https://firstplug.co/" target="_blank" rel="noopener"><img src="firstplug-logo.svg" alt="FirstPlug, abre su sitio" width="197" height="20" style="--mark:16px"></a>
+<section class="with" aria-labelledby="acompanan">
+  <h2 id="acompanan">Acompañan el evento</h2>
+  <div class="with-cols">
+    <div>
+      <p class="with-kicker">Partners asociados</p>
+      <div class="logo-row">
+        <a class="logo-link" href="https://mirabilia.com.ar/" target="_blank" rel="noopener"><img src="mirabilia-logo.png" alt="Mirabilia, abre su sitio" width="283" height="48" style="--d:15px;--m:13px"></a>
+        <a class="logo-link" href="https://saia.ar" target="_blank" rel="noopener"><img src="saia-logo.png" alt="SAIA, abre su sitio" width="565" height="187" style="--d:15px;--m:13px"></a>
+      </div>
+    </div>
+    <div>
+      <p class="with-kicker">Media partners</p>
+      <div class="logo-row">
+        <a class="logo-link" href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener"><img src="botr-logo.svg" alt="Builders OFF the Record, abre su sitio" width="4086" height="712" style="--d:15px;--m:13px"></a>
+      </div>
+    </div>
+    <div>
+      <p class="with-kicker">Sponsors de apoyo</p>
+      <div class="logo-row">
+        <a class="logo-link" href="https://www.consolid.ar/" target="_blank" rel="noopener"><img src="consolidar-logo.svg" alt="Consolidar, abre su sitio" width="3227" height="890" style="--d:62px;--m:53px"></a>
+        <a class="logo-link" href="https://firstplug.co/" target="_blank" rel="noopener"><img src="firstplug-logo.svg" alt="FirstPlug, abre su sitio" width="197" height="20" style="--d:15px;--m:13px"></a>
+      </div>
+    </div>
   </div>
 </section>
 
