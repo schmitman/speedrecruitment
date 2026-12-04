@@ -83,32 +83,43 @@ section h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:28px;max-width:16ch}
 .hire{padding:48px 0 28px}
 .hire h2{font-size:clamp(1.7rem,3.4vw,2.15rem);max-width:none;margin-bottom:16px}
 .hire-grid{display:grid;grid-template-columns:1fr;gap:12px}
-.hire-card{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;min-height:188px;background:var(--card);border-radius:24px;padding:26px 16px 18px;text-decoration:none;color:inherit}
+.hire-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:var(--card);border-radius:24px;padding:26px 22px;text-decoration:none;color:inherit}
 .hire-card:hover{color:inherit}
 .hire-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.hire-mark{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px}
+.hire-mark{display:flex;align-items:center;justify-content:center;width:100%;height:44px}
 .hire-mark img{display:block;height:42px;width:auto;max-width:100%;object-fit:contain}
 .hire-mark .nona{height:28px;max-width:min(150px,58%)}
 .sv-lockup{display:flex;align-items:center;justify-content:center;gap:10px}
 .sv-lockup img{height:34px}
 .sv-lockup b{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
-.hire-cta{font-size:13px;font-weight:700;color:var(--accent)}
+.hire-cta{font-size:13px;font-weight:700;line-height:1.2;color:var(--accent);text-align:center}
 .hire-card:hover .hire-cta{color:var(--accent-dk)}
-.with{padding:18px 0 16px;text-align:center}
-.with h2{margin:0 auto 14px;max-width:none;font-family:var(--txt);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.3}
-.with-cols{display:grid;grid-template-columns:1fr;gap:16px}
-.with-kicker{margin:0 0 8px;font-family:var(--txt);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.3}
-.logo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px}
-.logo-link{display:inline-flex;align-items:center;justify-content:center;max-width:100%;line-height:0;text-decoration:none;border-radius:8px}
-.logo-link img{display:block;width:auto;max-width:100%;height:var(--d,16px);object-fit:contain;filter:brightness(0);opacity:.8;transition:filter .15s ease,opacity .15s ease}
+.with{padding:18px 0 28px;text-align:center}
+.with h2{margin:0 auto 24px;max-width:none;font-family:var(--txt);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.marquee{overflow:hidden;margin:0 -22px;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:tape 40s linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-set{display:flex;align-items:center;flex:none}
+.tape-group{display:flex;align-items:center;gap:40px;margin-right:88px;flex:none}
+.tape-label{font-family:var(--txt);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.2;white-space:nowrap}
+.logo-link{display:inline-flex;align-items:center;justify-content:center;line-height:0;text-decoration:none;border-radius:8px;flex:none}
+.logo-link img{display:block;width:auto;max-width:none;height:var(--d,24px);object-fit:contain;filter:brightness(0);opacity:.8;transition:filter .15s ease,opacity .15s ease}
 .logo-link:hover img,.logo-link:focus-visible img{filter:none;opacity:1}
 .logo-link:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (min-width:760px){
 .hire-grid{grid-template-columns:repeat(3,1fr)}
-.with-cols{grid-template-columns:1.15fr .7fr 1.35fr;gap:12px 28px;align-items:start}
 }
 @media (max-width:720px){
-.logo-link img{height:var(--m,12px)}
+.logo-link img{height:var(--m,16px)}
+.tape-group{gap:28px;margin-right:56px}
+}
+@media (prefers-reduced-motion:reduce){
+.marquee{mask-image:none;-webkit-mask-image:none;overflow:visible;margin:0;padding:0}
+.marquee-track{animation:none;width:auto;transform:none;justify-content:center}
+.marquee-set{flex-wrap:wrap;justify-content:center;width:100%;gap:22px 48px}
+.marquee-set[aria-hidden="true"]{display:none}
+.tape-group{flex-wrap:wrap;justify-content:center;max-width:100%;margin-right:0;row-gap:14px}
 }
 
 footer{padding:36px 0 52px;font-size:15px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -215,25 +226,41 @@ nav .links{display:none}
 
 <section class="with" aria-labelledby="acompanan">
   <h2 id="acompanan">Acompañan el evento</h2>
-  <div class="with-cols">
-    <div>
-      <p class="with-kicker">Partners asociados</p>
-      <div class="logo-row">
-        <a class="logo-link" href="https://mirabilia.com.ar/" target="_blank" rel="noopener"><img src="mirabilia-logo.png" alt="Mirabilia, abre su sitio" width="283" height="48" style="--d:15px;--m:13px"></a>
-        <a class="logo-link" href="https://saia.ar" target="_blank" rel="noopener"><img src="saia-logo.png" alt="SAIA, abre su sitio" width="565" height="187" style="--d:15px;--m:13px"></a>
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <div class="tape-group">
+          <span class="tape-label">Partners asociados</span>
+          <a class="logo-link" href="https://mirabilia.com.ar/" target="_blank" rel="noopener"><img src="mirabilia-logo.png" alt="Mirabilia, abre su sitio" width="283" height="48" style="--d:25px;--m:17px"></a>
+          <a class="logo-link" href="https://saia.ar" target="_blank" rel="noopener"><img src="saia-logo.png" alt="SAIA, abre su sitio" width="565" height="187" style="--d:24px;--m:17px"></a>
+        </div>
+        <div class="tape-group">
+          <span class="tape-label">Media partners</span>
+          <a class="logo-link" href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener"><img src="botr-logo.svg" alt="Builders OFF the Record, abre su sitio" width="4086" height="712" style="--d:23px;--m:16px"></a>
+        </div>
+        <div class="tape-group">
+          <span class="tape-label">Sponsors de apoyo</span>
+          <a class="logo-link" href="https://www.consolid.ar/" target="_blank" rel="noopener"><img src="consolidar-logo.svg" alt="Consolidar, abre su sitio" width="3227" height="890" style="--d:72px;--m:51px"></a>
+          <a class="logo-link" href="https://firstplug.co/" target="_blank" rel="noopener"><img src="firstplug-logo.svg" alt="FirstPlug, abre su sitio" width="197" height="20" style="--d:23px;--m:16px"></a>
+          <a class="logo-link" href="https://www.alcaparra.co/sueldos" target="_blank" rel="noopener"><img src="alcaparra-logo.png" alt="Alcaparra, abre su sitio" width="1189" height="247" style="--d:34px;--m:24px"></a>
+        </div>
       </div>
-    </div>
-    <div>
-      <p class="with-kicker">Media partners</p>
-      <div class="logo-row">
-        <a class="logo-link" href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener"><img src="botr-logo.svg" alt="Builders OFF the Record, abre su sitio" width="4086" height="712" style="--d:15px;--m:13px"></a>
-      </div>
-    </div>
-    <div>
-      <p class="with-kicker">Sponsors de apoyo</p>
-      <div class="logo-row">
-        <a class="logo-link" href="https://www.consolid.ar/" target="_blank" rel="noopener"><img src="consolidar-logo.svg" alt="Consolidar, abre su sitio" width="3227" height="890" style="--d:40px;--m:34px"></a>
-        <a class="logo-link" href="https://firstplug.co/" target="_blank" rel="noopener"><img src="firstplug-logo.svg" alt="FirstPlug, abre su sitio" width="197" height="20" style="--d:13px;--m:11px"></a>
+      <div class="marquee-set" aria-hidden="true">
+        <div class="tape-group">
+          <span class="tape-label">Partners asociados</span>
+          <a class="logo-link" href="https://mirabilia.com.ar/" target="_blank" rel="noopener" tabindex="-1"><img src="mirabilia-logo.png" alt="" width="283" height="48" style="--d:25px;--m:17px"></a>
+          <a class="logo-link" href="https://saia.ar" target="_blank" rel="noopener" tabindex="-1"><img src="saia-logo.png" alt="" width="565" height="187" style="--d:24px;--m:17px"></a>
+        </div>
+        <div class="tape-group">
+          <span class="tape-label">Media partners</span>
+          <a class="logo-link" href="https://www.buildersofftherecord.com/" target="_blank" rel="noopener" tabindex="-1"><img src="botr-logo.svg" alt="" width="4086" height="712" style="--d:23px;--m:16px"></a>
+        </div>
+        <div class="tape-group">
+          <span class="tape-label">Sponsors de apoyo</span>
+          <a class="logo-link" href="https://www.consolid.ar/" target="_blank" rel="noopener" tabindex="-1"><img src="consolidar-logo.svg" alt="" width="3227" height="890" style="--d:72px;--m:51px"></a>
+          <a class="logo-link" href="https://firstplug.co/" target="_blank" rel="noopener" tabindex="-1"><img src="firstplug-logo.svg" alt="" width="197" height="20" style="--d:23px;--m:16px"></a>
+          <a class="logo-link" href="https://www.alcaparra.co/sueldos" target="_blank" rel="noopener" tabindex="-1"><img src="alcaparra-logo.png" alt="" width="1189" height="247" style="--d:34px;--m:24px"></a>
+        </div>
       </div>
     </div>
   </div>
