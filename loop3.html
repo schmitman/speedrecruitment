@@ -111,6 +111,14 @@ section h2{margin-bottom:28px}
 .finale{padding:48px 40px}
 }
 </style>
+<!-- GA4 speedrecruitment.events -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MSWJB5RBPQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-MSWJB5RBPQ');
+</script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "37d0117260b44d7097525942c14c061b"}'></script>
 </head>
 <body>
 <div class="wrap">
@@ -132,7 +140,7 @@ section h2{margin-bottom:28px}
     <span>Mirabilia, Fitz Roy 851, CABA</span>
   </div>
   <div class="btns">
-    <a class="btn main" href="https://luma.com/ub3r7odg" target="_blank" rel="noopener">Quiero participar</a>
+    <a class="btn main" href="https://luma.com/ub3r7odg?utm_source=speedrecruitment&amp;utm_medium=web&amp;utm_campaign=startup-the-match&amp;utm_content=loop3_hero" target="_blank" rel="noopener">Quiero participar</a>
     <a class="btn alt" href="/">Volver al inicio</a>
   </div>
 </header>
@@ -213,7 +221,7 @@ section h2{margin-bottom:28px}
     <h2>Anotate para entrevistarte con Loop3</h2>
     <p>Martes 15 de diciembre, de 18.30 a 21.30, en Mirabilia, Fitz Roy 851, CABA.</p>
     <div class="btns">
-      <a class="btn main" href="https://luma.com/ub3r7odg" target="_blank" rel="noopener">Quiero participar</a>
+      <a class="btn main" href="https://luma.com/ub3r7odg?utm_source=speedrecruitment&amp;utm_medium=web&amp;utm_campaign=startup-the-match&amp;utm_content=loop3_cta" target="_blank" rel="noopener">Quiero participar</a>
     </div>
   </div>
 </section>
@@ -223,5 +231,16 @@ section h2{margin-bottom:28px}
   <span>Buenos Aires, 2026</span>
 </footer>
 </div>
+<script>
+/* Eventos de clic: inscripcion a Luma y contacto de empresas */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;
+  var h=a.getAttribute('href')||'',n=null,loc='';
+  if(h.indexOf('https://luma.com/ub3r7odg')===0){n='click_inscripcion_luma';var m=h.match(/utm_content=([^&]+)/);loc=m?m[1]:''}
+  else if(h.indexOf('mailto:hello@wearebondy.com')===0){n=/pr%C3%B3ximo|pr%C3%B3ximo|proximo/i.test(h)?'click_proximo_evento':'click_contacto_empresas';loc=(a.className||'link').trim()}
+  if(!n)return;
+  gtag('event',n,{link_text:(a.textContent||'').trim().slice(0,80),link_location:loc,page_path:location.pathname,transport_type:'beacon'});
+},true);
+</script>
 </body>
 </html>

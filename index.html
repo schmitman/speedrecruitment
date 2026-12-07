@@ -145,6 +145,14 @@ nav .links{display:none}
 .stats{justify-content:flex-start}
 }
 </style>
+<!-- GA4 speedrecruitment.events -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MSWJB5RBPQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-MSWJB5RBPQ');
+</script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "37d0117260b44d7097525942c14c061b"}'></script>
 </head>
 <body>
 <div class="wrap">
@@ -162,7 +170,7 @@ nav .links{display:none}
     </div>
     <div class="facts"><span>Martes 15 de diciembre</span><span>Mirabilia 851, CABA</span></div>
     <div class="btns">
-      <a class="btn main" href="https://luma.com/ub3r7odg" target="_blank" rel="noopener">Quiero participar</a>
+      <a class="btn main" href="https://luma.com/ub3r7odg?utm_source=speedrecruitment&amp;utm_medium=web&amp;utm_campaign=startup-the-match&amp;utm_content=home_hero" target="_blank" rel="noopener">Quiero participar</a>
       <a class="btn alt" href="#empresas">Soy una empresa</a>
       <a class="btn next" href="mailto:hello@wearebondy.com?subject=Quiero%20anotarme%20en%20el%20pr%C3%B3ximo%20Speed%20Recruiting">En este no voy a estar, pero quiero el próximo</a>
     </div>
@@ -205,7 +213,7 @@ nav .links{display:none}
   <div class="side cand" id="candidatos">
     <h2>Si buscás trabajo</h2>
     <p>Trabajás en tecnología y querés cambiar. En vez de mandar CVs y esperar una respuesta que no llega, elegís con quién hablar y en una tarde sabés dónde vale la pena seguir.</p>
-    <a class="btn main" href="https://luma.com/ub3r7odg" target="_blank" rel="noopener">Inscribirme en Luma</a>
+    <a class="btn main" href="https://luma.com/ub3r7odg?utm_source=speedrecruitment&amp;utm_medium=web&amp;utm_campaign=startup-the-match&amp;utm_content=home_candidatos" target="_blank" rel="noopener">Inscribirme en Luma</a>
     <small>El evento es el martes 15 de diciembre en Mirabilia 851. Las personas que van están efectivamente buscando trabajo.</small>
   </div>
   <div class="side emp" id="empresas">
@@ -304,6 +312,17 @@ new Chart(document.getElementById('chartExp'), {
   },
   options: { plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 16 } } }, cutout: '62%' }
 });
+</script>
+<script>
+/* Eventos de clic: inscripcion a Luma y contacto de empresas */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;
+  var h=a.getAttribute('href')||'',n=null,loc='';
+  if(h.indexOf('https://luma.com/ub3r7odg')===0){n='click_inscripcion_luma';var m=h.match(/utm_content=([^&]+)/);loc=m?m[1]:''}
+  else if(h.indexOf('mailto:hello@wearebondy.com')===0){n=/pr%C3%B3ximo|pr%C3%B3ximo|proximo/i.test(h)?'click_proximo_evento':'click_contacto_empresas';loc=(a.className||'link').trim()}
+  if(!n)return;
+  gtag('event',n,{link_text:(a.textContent||'').trim().slice(0,80),link_location:loc,page_path:location.pathname,transport_type:'beacon'});
+},true);
 </script>
 </body>
 </html>
