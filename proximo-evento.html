@@ -63,6 +63,11 @@ nav .links a:hover{color:var(--accent)}
 .cnav{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}
 .cnav button{font:inherit;font-size:18px;width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .cnav button:hover,.cnav button:focus-visible{background:var(--ink);color:#F4EDE6}
+.video{margin-top:36px;max-width:860px}
+.video h3{font-family:var(--disp);font-size:1.35rem;margin-bottom:6px}
+.video p{color:var(--body);margin-bottom:14px}
+.video .frame{position:relative;aspect-ratio:16/9;background:#111}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .credit{font-size:13px;color:var(--muted);margin-top:10px}
 
 /* quiénes */
@@ -186,6 +191,11 @@ nav .links{display:none}
     <div class="cnav"><button type="button" id="prev" aria-label="Fotos anteriores">&larr;</button><button type="button" id="next" aria-label="Más fotos">&rarr;</button></div>
   </div>
   <p class="credit">Fotos: Ana Villar</p>
+  <div class="video">
+    <h3>Una entrevista de trabajo en 9 minutos</h3>
+    <p>Así lo contó Builders OFF the Record, que estuvo esa tarde en Mirabilia.</p>
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/jgYevQZMLPw" title="Una entrevista de trabajo en 9 minutos, Startup the Match" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </div>
 </section>
 
 <section class="who">
