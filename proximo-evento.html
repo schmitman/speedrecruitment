@@ -56,15 +56,13 @@ nav .links a:hover{color:var(--accent)}
 .photos{padding:56px 0 24px}
 .photos h2,.forms h2,.who h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:10px}
 .photos .lede{color:var(--body);max-width:36em;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:8px}
-.ph{background:#E9E1D8;display:flex;align-items:flex-end;padding:0;font-size:12px;color:var(--muted);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph.a{grid-column:span 4;grid-row:span 3}
-.ph.b{grid-column:span 2;grid-row:span 2}
-.ph.c{grid-column:span 2;grid-row:span 1}
-.ph.d{grid-column:span 2;grid-row:span 2}
-.ph.e{grid-column:span 2;grid-row:span 2}
-.ph.f{grid-column:span 2;grid-row:span 2}
+.carousel{position:relative}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.track figure{flex:0 0 auto;height:clamp(240px,48vw,460px);margin:0;scroll-snap-align:start;background:#E9E1D8}
+.track img{height:100%;width:auto;display:block}
+.cnav{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}
+.cnav button{font:inherit;font-size:18px;width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.cnav button:hover,.cnav button:focus-visible{background:var(--ink);color:#F4EDE6}
 .credit{font-size:13px;color:var(--muted);margin-top:10px}
 
 /* quiénes */
@@ -125,9 +123,6 @@ footer a{color:var(--ink);font-weight:700}
 .num:nth-child(2){border-right:0}
 .num:nth-child(3){padding-left:0;border-top:1px solid var(--rule)}
 .num:nth-child(4){border-top:1px solid var(--rule)}
-.grid{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
-.ph.a{grid-column:span 2;grid-row:span 2}
-.ph.b,.ph.c,.ph.d,.ph.e,.ph.f{grid-column:span 1;grid-row:span 1}
 .who{grid-template-columns:1fr;gap:24px}
 form{grid-template-columns:1fr}
 nav .links{display:none}
@@ -135,7 +130,7 @@ nav .links{display:none}
 </style>
 </head>
 <body>
-<div class="draft"><div class="wrap"><b>Vista previa.</b> No está publicada en speedrecruitment.events. Las cifras rayadas están por confirmar.</div></div>
+<div class="draft"><div class="wrap"><b>Vista previa.</b> No está publicada en speedrecruitment.events y los formularios todavía no guardan.</div></div>
 <div class="wrap">
 <nav>
   <div><div class="logo">Startup <span>the Match</span></div><div class="by">Bondy × Startups Argentina</div></div>
@@ -160,20 +155,34 @@ nav .links{display:none}
 <section class="numbers" aria-label="La primera edición en números">
   <div class="num"><strong>605</strong><span>personas se preinscribieron</span><div class="src">Registro de Luma al 14/12</div></div>
   <div class="num"><strong>4</strong><span>startups con mesa: Loop3, Socio Virtual, nona y Fex</span></div>
-  <div class="num"><strong class="tbc">00</strong><span>personas pasaron por las mesas</span></div>
-  <div class="num"><strong class="tbc">00</strong><span>entrevistas en una tarde</span></div>
+  <div class="num"><strong>52</strong><span>personas pasaron por las mesas</span></div>
+  <div class="num"><strong>79</strong><span>entrevistas en una tarde</span></div>
 </section>
 
 <section class="photos" id="fotos">
   <h2>Así fue el 15</h2>
   <p class="lede">Charlas de pocos minutos, y la decisión de seguir en manos de los dos lados. Estas son algunas fotos de esa tarde.</p>
-  <div class="grid">
-    <div class="ph a"><img src="fotos-15-12/2983.jpg" alt="Tres asistentes en la terraza de Mirabilia al atardecer" loading="lazy"></div>
-    <div class="ph b"><img src="fotos-15-12/3006.jpg" alt="Grupos conversando en la terraza al atardecer" loading="lazy"></div>
-    <div class="ph c"><img src="fotos-15-12/2986.jpg" alt="Atardecer sobre la ciudad desde la terraza" loading="lazy"></div>
-    <div class="ph d"><img src="fotos-15-12/2977.jpg" alt="Charla entre asistentes junto a la baranda" loading="lazy"></div>
-    <div class="ph e"><img src="fotos-15-12/2971.jpg" alt="Dos asistentes conversando entre las plantas de la terraza" loading="lazy"></div>
-    <div class="ph f"><img src="fotos-15-12/3018.jpg" alt="La ciudad al caer el sol, vista desde Mirabilia" loading="lazy"></div>
+  <div class="carousel">
+    <div class="track" id="track" tabindex="0" aria-label="Fotos del 15 de diciembre">
+      <figure><img src="fotos-15-12/2938.jpg" alt="Entrevista en una de las mesas, con laptop y mate" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2849.jpg" alt="Entrevista en la mesa de Loop3" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2983.jpg" alt="Tres asistentes en la terraza al atardecer" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2863.jpg" alt="Grupo de asistentes charlando y riendo" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2859.jpg" alt="Entrevista filmada en la mesa de nona" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2941.jpg" alt="Un asistente le habla a un grupo en la terraza" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2955.jpg" alt="Dos asistentes sonriendo en la terraza" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2857.jpg" alt="El salón de entrevistas, con varias mesas a la vez" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2943.jpg" alt="Charla en grupo junto al edificio" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2934.jpg" alt="Mara Schmitman y Lucía Palomeque, de Bondy" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2865.jpg" alt="Asistentes charlando junto a la baranda" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2940.jpg" alt="Charla en la terraza al atardecer" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2977.jpg" alt="Charla entre asistentes junto a la baranda" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2864.jpg" alt="Saludo entre dos asistentes" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2867.jpg" alt="Asistentes en el salón vidriado" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/2971.jpg" alt="Dos asistentes conversando entre las plantas" loading="lazy"></figure>
+      <figure><img src="fotos-15-12/3006.jpg" alt="La terraza llena de gente al caer el sol" loading="lazy"></figure>
+    </div>
+    <div class="cnav"><button type="button" id="prev" aria-label="Fotos anteriores">&larr;</button><button type="button" id="next" aria-label="Más fotos">&rarr;</button></div>
   </div>
   <p class="credit">Fotos: Ana Villar</p>
 </section>
@@ -372,6 +381,12 @@ function wire(id,isCand){
   });
 }
 wire('f-cand',true);wire('f-emp',false);
+</script>
+<script>
+(function(){var t=document.getElementById('track');if(!t)return;
+function go(d){t.scrollBy({left:d*t.clientWidth*0.8,behavior:'smooth'})}
+document.getElementById('prev').addEventListener('click',function(){go(-1)});
+document.getElementById('next').addEventListener('click',function(){go(1)});})();
 </script>
 </body>
 </html>
