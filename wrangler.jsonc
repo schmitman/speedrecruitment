@@ -1,9 +1,12 @@
 {
   "name": "speedrecruitment",
   "compatibility_date": "2026-11-29",
+  "main": "src/worker.js",
   "assets": {
     "directory": ".",
-    "html_handling": "auto-trailing-slash"
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
   },
   "previews": {}
 }

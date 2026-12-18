@@ -134,7 +134,7 @@ nav .links{display:none}
 </style>
 </head>
 <body>
-<div class="draft"><div class="wrap"><b>Vista previa.</b> No está publicada en speedrecruitment.events. Las cifras rayadas están por confirmar y los formularios todavía no guardan datos.</div></div>
+<div class="draft"><div class="wrap"><b>Vista previa.</b> No está publicada en speedrecruitment.events. Las cifras rayadas están por confirmar.</div></div>
 <div class="wrap">
 <nav>
   <div><div class="logo">Startup <span>the Match</span></div><div class="by">Bondy × Startups Argentina</div></div>
@@ -209,6 +209,7 @@ nav .links{display:none}
   <div class="panel" id="p-cand" role="tabpanel" aria-labelledby="t-cand">
     <p class="intro">Con estos datos armamos las mesas: invitamos a las empresas según los perfiles que se anoten y te avisamos cuando haya fecha. Son cinco minutos.</p>
     <form id="f-cand" novalidate>
+      <input type="text" name="sitio_web_extra" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="given-name" required></div>
       <div><label for="c-apellido">Apellido</label><input id="c-apellido" name="apellido" type="text" autocomplete="family-name" required></div>
       <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
@@ -270,6 +271,7 @@ nav .links{display:none}
   <div class="panel" id="p-emp" role="tabpanel" aria-labelledby="t-emp" hidden>
     <p class="intro">Una mesa en Startup the Match es una tarde de entrevistas cortas con gente que eligió hablar con tu equipo. Contanos qué buscan y te escribimos con las condiciones de la próxima edición.</p>
     <form id="f-emp" novalidate>
+      <input type="text" name="sitio_web_extra" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <div><label for="e-emp">Empresa</label><input id="e-emp" name="empresa" type="text" autocomplete="organization" required></div>
       <div><label for="e-web">Sitio web</label><input id="e-web" name="web" type="url" placeholder="https://" required></div>
       <div><label for="e-nom">Tu nombre</label><input id="e-nom" name="contacto" type="text" autocomplete="name" required></div>
@@ -311,7 +313,7 @@ nav .links{display:none}
 })();
 
 /* Skills: lista base armada con lo que más escribieron los 605 preinscriptos */
-var SKILLS=["JavaScript","TypeScript","React","Next.js","Angular","Vue","Node.js","NestJS","Python","Django","FastAPI","Java","Spring Boot","Kotlin","C#",".NET","Go","Rust","PHP","Laravel","Ruby on Rails","C++","SQL","PostgreSQL","MySQL","SQL Server","MongoDB","Supabase","Firebase","AWS","Google Cloud","Azure","Docker","Kubernetes","Terraform","CI/CD","Linux","Git","Microservicios","APIs REST","GraphQL","Sistemas distribuidos","Arquitectura de software","Testing manual","Automatización de pruebas","Cypress","Selenium","Swift","Flutter","React Native","Android","iOS","Machine Learning","LLMs","RAG","Agentes de IA","MCP","Prompt engineering","Claude Code","Cursor","Análisis de datos","Data engineering","dbt","Airflow","Spark","Power BI","Tableau","Looker Studio","Excel avanzado","Figma","UX research","UI design","Design systems","Prototipado","Product management","Product discovery","Análisis funcional","Scrum","Kanban","Jira","Gestión de proyectos","Growth","SEO","Performance marketing","Marketing de contenidos","HubSpot","Salesforce","Ventas B2B","Customer success","Business development","Inglés técnico"];
+var SKILLS=["JavaScript","TypeScript","React","Next.js","Angular","Node.js","Python","Java","C#",".NET","Go","SQL","PostgreSQL","MongoDB","AWS","Google Cloud","Azure","Docker","Kubernetes","LLMs","RAG","Agentes de IA","Análisis de datos","Power BI","Figma","UX research","Product management","Scrum","Ventas B2B","Growth"];
 (function(){
   var box=document.getElementById('skills'),inp=document.getElementById('c-skills-in'),list=document.getElementById('sugg'),MAX=8,chosen=[],idx=-1;
   function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
@@ -346,19 +348,26 @@ var SKILLS=["JavaScript","TypeScript","React","Next.js","Angular","Vue","Node.js
   window.getCustomSkills=function(){return chosen.filter(function(c){return c.custom}).map(function(c){return c.v})};
 })();
 
-/* Envío: en la vista previa no se guarda nada. Cuando exista la base, esto manda a /api/inscripcion */
+/* Envío: guarda en la base de Airtable "Startup the Match" a través de /api/inscripcion */
 function collect(f){var d={};new FormData(f).forEach(function(v,k){if(d[k]!==undefined){d[k]=[].concat(d[k],v)}else{d[k]=v}});return d;}
 function wire(id,isCand){
-  var f=document.getElementById(id),msg=f.querySelector('.msg');
+  var f=document.getElementById(id),msg=f.querySelector('.msg'),btn=f.querySelector('button[type=submit]');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var ok=f.checkValidity();
     if(isCand&&!window.getSkills().length){document.getElementById('skills-err').hidden=false;ok=false;}
     if(!ok){f.reportValidity();return;}
     var data=collect(f);data.tipo=isCand?'candidato':'empresa';
-    if(isCand){data.skills=window.getSkills();data.skills_nuevas=window.getCustomSkills();}
-    console.log('Vista previa, no se envió:',data);
-    msg.textContent='Vista previa: el formulario funciona, pero todavía no guarda datos.';msg.classList.add('show');
+    if(isCand){data.skills=window.getSkills();data.skills_nuevas=window.getCustomSkills();data.consentimiento=!!data.consentimiento;}
+    btn.disabled=true;msg.classList.remove('show');
+    fetch('/api/inscripcion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(r){
+        if(r.ok){msg.textContent=isCand?'Listo, quedaste anotado. Te escribimos cuando haya fecha.':'Listo, recibimos los datos. Te escribimos con las condiciones de la próxima edición.';f.reset();if(isCand){document.querySelectorAll('#skills .chip button').forEach(function(b){b.click()});}}
+        else{msg.textContent='No se pudo guardar. Probá de nuevo en un rato o escribinos a hello@wearebondy.com.';btn.disabled=false;}
+        msg.classList.add('show');
+      })
+      .catch(function(){msg.textContent='No se pudo guardar. Probá de nuevo en un rato o escribinos a hello@wearebondy.com.';msg.classList.add('show');btn.disabled=false;});
   });
 }
 wire('f-cand',true);wire('f-emp',false);
