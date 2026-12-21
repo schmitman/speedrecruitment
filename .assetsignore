@@ -3,3 +3,5 @@
 .wrangler
 .wrangler/**
 wrangler.jsonc
+src
+src/**
