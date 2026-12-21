@@ -18,6 +18,10 @@ const AREAS = ['Ingeniería','Data','Producto','Diseño','QA','Infraestructura',
 const SEN = ['Trainee','Junior','Semi senior','Senior','Lead / Staff','Manager o más'];
 const ING = ['Básico (A1-A2)','Intermedio (B1)','Intermedio alto (B2)','Avanzado (C1)','Bilingüe o nativo (C2)'];
 const ZONA = ['CABA','GBA','Otra provincia','Otro país'];
+const PROV = ['Buenos Aires (interior)','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
+const sinTilde = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Provincia: si coincide con una de la lista usa esa; si no, la manda tal cual y Airtable la suma como opción nueva.
+const provincia = (v) => { const t = s(v, 60).replace(/\s+/g, ' '); if (!t) return undefined; const hit = PROV.find((p) => sinTilde(p) === sinTilde(t) || (sinTilde(t) === 'buenos aires' && p.startsWith('Buenos Aires'))); return hit || t.charAt(0).toUpperCase() + t.slice(1); };
 const MOD = ['Remoto','Híbrido','Presencial'];
 const BUSQ = ['Busco activamente','Tengo trabajo, pero escucho propuestas','Solo quiero conocer startups'];
 const FUE = ['Sí, fui','Me anoté pero no pude ir','No, es la primera vez'];
@@ -37,7 +41,7 @@ function candidato(d) {
     'Área': list(d.area).filter((x) => AREAS.includes(x)), 'Seniority': pick(s(d.seniority), SEN),
     'Años de experiencia': Number.isFinite(+d.anios_experiencia) && s(String(d.anios_experiencia)) !== '' ? Math.max(0, Math.min(60, Math.round(+d.anios_experiencia))) : undefined,
     'Skills': enBase.slice(0, 8), 'Skills nuevas': otras.join(', '), 'Nivel de inglés': ingles,
-    'Dónde vive': pick(s(d.zona), ZONA), 'Modalidad': list(d.modalidad).filter((x) => MOD.includes(x)),
+    'Dónde vive': pick(s(d.zona), ZONA), 'Provincia': s(d.zona) === 'Otra provincia' ? provincia(d.provincia) : undefined, 'Modalidad': list(d.modalidad).filter((x) => MOD.includes(x)),
     'Estado de búsqueda': pick(s(d.estado_busqueda), BUSQ), 'Startups que quiere ver': s(d.startups_deseadas, 500),
     'Fue el 15/12': pick(s(d.fue_edicion_1), FUE), 'Cómo se enteró': pick(s(d.como_se_entero), COMO),
     'Consentimiento': true, 'Inscripción': new Date().toISOString(),
@@ -69,7 +73,7 @@ async function inscripcion(request, env) {
   const r = await fetch(`https://api.airtable.com/v0/${BASE}/${isCand ? T_CAND : T_EMP}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${env.AIRTABLE_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ records: [{ fields }] }),
+    body: JSON.stringify({ records: [{ fields }], typecast: true }),
   });
   if (!r.ok) { console.log('airtable', r.status, await r.text()); return json({ ok: false, error: 'airtable' }, 502, origin); }
   return json({ ok: true }, 200, origin);
