@@ -273,6 +273,9 @@ gtag('js',new Date());gtag('config','G-MSWJB5RBPQ');
         <div class="hint">Puede que alguna empresa haga parte de la charla en inglés.</div></div>
       <div><label for="c-zona">Dónde vivís</label>
         <select id="c-zona" name="zona" required><option value="">Elegí una opción</option><option>CABA</option><option>GBA</option><option>Otra provincia</option><option>Otro país</option></select></div>
+      <div id="c-prov-box" hidden><label for="c-prov">¿Cuál provincia?</label>
+        <input id="c-prov" name="provincia" type="text" list="provincias" autocomplete="off" placeholder="Escribí y elegí, por ejemplo Córdoba">
+        <datalist id="provincias"><option value="Buenos Aires (interior)"><option value="Catamarca"><option value="Chaco"><option value="Chubut"><option value="Córdoba"><option value="Corrientes"><option value="Entre Ríos"><option value="Formosa"><option value="Jujuy"><option value="La Pampa"><option value="La Rioja"><option value="Mendoza"><option value="Misiones"><option value="Neuquén"><option value="Río Negro"><option value="Salta"><option value="San Juan"><option value="San Luis"><option value="Santa Cruz"><option value="Santa Fe"><option value="Santiago del Estero"><option value="Tierra del Fuego"><option value="Tucumán"></datalist></div>
 
       <fieldset><legend class="lbl">Modalidad que buscás</legend>
         <div class="choices">
@@ -375,6 +378,13 @@ var SKILLS=["JavaScript","TypeScript","React","Next.js","Angular","Node.js","Pyt
   window.getSkills=function(){return chosen.map(function(c){return c.v})};
   window.getCustomSkills=function(){return chosen.filter(function(c){return c.custom}).map(function(c){return c.v})};
   window.clearSkills=function(){chosen=[];inp.value='';close();render();};
+})();
+
+/* Otra provincia: muestra el campo para escribir cuál */
+(function(){
+  var z=document.getElementById('c-zona'),box=document.getElementById('c-prov-box'),inp=document.getElementById('c-prov');
+  function sync(){var on=z.value==='Otra provincia';box.hidden=!on;inp.required=on;if(!on)inp.value='';}
+  z.addEventListener('change',sync);z.form.addEventListener('reset',function(){setTimeout(sync,0)});
 })();
 
 /* Envío: guarda en la base de Airtable "Startup the Match" a través de /api/inscripcion */
