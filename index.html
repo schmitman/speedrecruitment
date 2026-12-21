@@ -374,6 +374,7 @@ var SKILLS=["JavaScript","TypeScript","React","Next.js","Angular","Node.js","Pyt
   });
   window.getSkills=function(){return chosen.map(function(c){return c.v})};
   window.getCustomSkills=function(){return chosen.filter(function(c){return c.custom}).map(function(c){return c.v})};
+  window.clearSkills=function(){chosen=[];inp.value='';close();render();};
 })();
 
 /* Envío: guarda en la base de Airtable "Startup the Match" a través de /api/inscripcion */
@@ -391,7 +392,7 @@ function wire(id,isCand){
     fetch('/api/inscripcion',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return {ok:false}})})
       .then(function(r){
-        if(r.ok){msg.textContent=isCand?'Listo, quedaste anotado. Te escribimos cuando haya fecha.':'Listo, recibimos los datos. Te escribimos con las condiciones de la próxima edición.';f.reset();if(isCand){document.querySelectorAll('#skills .chip button').forEach(function(b){b.click()});}}
+        if(r.ok){msg.textContent=isCand?'Listo, quedaste anotado. Te escribimos cuando haya fecha.':'Listo, recibimos los datos. Te escribimos con las condiciones de la próxima edición.';f.reset();if(isCand){window.clearSkills();}}
         else{msg.textContent='No se pudo guardar. Probá de nuevo en un rato o escribinos a hello@wearebondy.com.';btn.disabled=false;}
         msg.classList.add('show');
       })
